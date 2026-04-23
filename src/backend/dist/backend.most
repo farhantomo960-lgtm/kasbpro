@@ -1,0 +1,88 @@
+// Version: 1.0.0
+type ChatMessage__559859432 =
+  {
+    content : Text;
+    role : ChatRole__449952742;
+    timestamp : Timestamp__301639476
+  };
+type ChatRole__449952742 = {#assistant; #user};
+type CustomerId__1015005394 = Nat;
+type Customer__225412617 =
+  {
+    var address : Text;
+    createdAt : Timestamp__301639476;
+    var email : Text;
+    id : CustomerId__1015005394;
+    var lastVisit : Int;
+    var name : Text;
+    var phone : Text;
+    var totalPurchases : Nat
+  };
+type InvoiceId__909937669 = Nat;
+type InvoiceItem__473399785 =
+  {
+    lineTotal : Float;
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat;
+    unitPrice : Float
+  };
+type InvoiceStatus__912082022 = {#paid; #unpaid};
+type Invoice__752737744 =
+  {
+    createdAt : Timestamp__301639476;
+    customerId : CustomerId__1015005394;
+    customerName : Text;
+    discount : Float;
+    id : InvoiceId__909937669;
+    items : [InvoiceItem__473399785];
+    var status : InvoiceStatus__912082022;
+    subtotal : Float;
+    tax : Float;
+    total : Float
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ProductId__160010635 = Nat;
+type Product__170668891 =
+  {
+    var category : Text;
+    createdAt : Timestamp__301639476;
+    var description : Text;
+    id : ProductId__160010635;
+    var name : Text;
+    var quantity : Nat;
+    var reorderLevel : Nat;
+    var sku : Text;
+    var unitPrice : Float
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable chatHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__559859432]];
+      var elementIndex : Nat__490723111
+    };
+  stable customerIdRef : {var val : Nat};
+  stable customers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Customer__225412617]];
+      var elementIndex : Nat__490723111
+    };
+  stable invoiceIdRef : {var val : Nat};
+  stable invoices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Invoice__752737744]];
+      var elementIndex : Nat__490723111
+    };
+  stable productIdRef : {var val : Nat};
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__170668891]];
+      var elementIndex : Nat__490723111
+    }
+};

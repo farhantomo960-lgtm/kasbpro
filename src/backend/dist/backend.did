@@ -1,0 +1,127 @@
+type Timestamp = int;
+type SalesDataPoint = 
+ record {
+   date: text;
+   sales: float64;
+ };
+type ProductView = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: ProductId;
+   name: text;
+   quantity: nat;
+   reorderLevel: nat;
+   sku: text;
+   unitPrice: float64;
+ };
+type ProductInput = 
+ record {
+   category: text;
+   description: text;
+   name: text;
+   quantity: nat;
+   reorderLevel: nat;
+   sku: text;
+   unitPrice: float64;
+ };
+type ProductId = nat;
+type InvoiceView = 
+ record {
+   createdAt: Timestamp;
+   customerId: CustomerId;
+   customerName: text;
+   discount: float64;
+   id: InvoiceId;
+   items: vec InvoiceItem;
+   status: InvoiceStatus;
+   subtotal: float64;
+   tax: float64;
+   total: float64;
+ };
+type InvoiceStatus = 
+ variant {
+   paid;
+   unpaid;
+ };
+type InvoiceItem = 
+ record {
+   lineTotal: float64;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   unitPrice: float64;
+ };
+type InvoiceInput = 
+ record {
+   customerId: CustomerId;
+   customerName: text;
+   discount: float64;
+   items: vec InvoiceItem;
+   subtotal: float64;
+   tax: float64;
+   total: float64;
+ };
+type InvoiceId = nat;
+type DashboardStats = 
+ record {
+   profit: float64;
+   recentInvoices: vec InvoiceView;
+   todaySales: float64;
+   totalCustomers: nat;
+   totalProducts: nat;
+ };
+type CustomerView = 
+ record {
+   address: text;
+   createdAt: Timestamp;
+   email: text;
+   id: CustomerId;
+   lastVisit: int;
+   name: text;
+   phone: text;
+   totalPurchases: nat;
+ };
+type CustomerInput = 
+ record {
+   address: text;
+   email: text;
+   name: text;
+   phone: text;
+ };
+type CustomerId = nat;
+type ChatRole = 
+ variant {
+   assistant;
+   user;
+ };
+type ChatMessage = 
+ record {
+   content: text;
+   role: ChatRole;
+   timestamp: Timestamp;
+ };
+service : {
+  addCustomer: (input: CustomerInput) -> (CustomerView);
+  addProduct: (input: ProductInput) -> (ProductView);
+  clearChatHistory: () -> ();
+  createInvoice: (input: InvoiceInput) -> (InvoiceView);
+  deleteCustomer: (id: CustomerId) -> (bool);
+  deleteInvoice: (id: InvoiceId) -> (bool);
+  deleteProduct: (id: ProductId) -> (bool);
+  getChatHistory: () -> (vec ChatMessage) query;
+  getCustomer: (id: CustomerId) -> (opt CustomerView) query;
+  getCustomers: () -> (vec CustomerView) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getInvoice: (id: InvoiceId) -> (opt InvoiceView) query;
+  getInvoices: () -> (vec InvoiceView) query;
+  getLowStockProducts: () -> (vec ProductView) query;
+  getProduct: (id: ProductId) -> (opt ProductView) query;
+  getProducts: () -> (vec ProductView) query;
+  getSalesData: () -> (vec SalesDataPoint) query;
+  markInvoicePaid: (id: InvoiceId) -> (bool);
+  sendChatMessage: (message: text) -> (text);
+  updateCustomer: (id: CustomerId, input: CustomerInput) -> (bool);
+  updateProduct: (id: ProductId, input: ProductInput) -> (bool);
+}

@@ -1,0 +1,23 @@
+{
+  "overview": "KasbPro is an AI-powered retail business management platform with a clean blue and white interface. It gives store owners a complete toolkit: a live dashboard with charts, customer management, inventory tracking with low-stock alerts, invoice creation with print and export, and an AI business assistant that answers questions about sales and stock.",
+  "features": [
+    "Dashboard with stat cards and Recharts sales charts",
+    "Customer management with search, add, edit, and delete",
+    "Inventory tracking with low-stock visual alerts",
+    "Billing system with invoice creation, print, and PDF export",
+    "AI Assistant chat with typewriter response effect",
+    "Real-time backend data from Motoko canister",
+    "Blue and white theme with dark mode support"
+  ],
+  "category": "productivity",
+  "tags": [
+    "retail",
+    "business",
+    "inventory",
+    "billing",
+    "ai-assistant",
+    "dashboard",
+    "crm"
+  ],
+  "last_updated": "2026-04-23T16:31:12.879Z"
+}
